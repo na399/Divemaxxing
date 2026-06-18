@@ -12,6 +12,10 @@ def test_dive_uses_storytelling_semantic_migration_layout() -> None:
     source = read("dives/what-the-duck/what-the-duck.tsx")
 
     assert 'const WTD = \'"what_the_duck_db".what_the_duck\'' in source
+    assert "export const REQUIRED_DATABASES = [" in source
+    assert 'type: "share"' in source
+    assert 'path: "md:_share/what_the_duck_db/16d66ae7-b98a-4fe7-beda-1169c4839e6b"' in source
+    assert 'alias: "what_the_duck_db"' in source
     assert "function SemanticMigrationMap" in source
     assert "function selectBackgroundLabels" in source
     assert "function boxesOverlap" in source
@@ -56,14 +60,24 @@ def test_dive_keeps_all_spec_panels() -> None:
     assert "basemap_geojson" in source
     assert "photo_thumbs" in source
     assert "function SpeciesStoryCard" in source
-    assert "function duckKnowledge" in source
+    assert "function duckObservationNote" in source
     assert "GBIF contributors" in source
     assert "report sightings of {release.common_name}" in source
+    assert "is the real bird identity behind" not in source
+    assert "Endemic to New Zealand; this is the release duck" not in source
     assert "GBIF observers" not in source
     assert "The occurrence preview is densest around" not in source
     assert "function CitationFooter" in source
     assert "citation-footer" in source
     assert "https://www.gbif.org/citation-guidelines" in source
+    assert "function IUCNStatusBadge" in source
+    assert "species-identity-row" in source
+    assert "conservation_status_code" in source
+    assert "conservation_source_url" in source
+    assert "IUCN Red List citation information" in source
+    assert "https://www.iucnredlist.org/about/citationinfo" in source
+    assert "Version 2025-2" in source
+    assert "Fossil and fictional badges are curated atlas labels" in source
     assert "GBIF.org (2026). GBIF-mediated occurrence records, species pages, and media metadata accessed via GBIF.org and the GBIF occurrence search API" in source
     assert "Accessed 18 June 2026" in source
     assert "Formal reuse should cite DOI-backed occurrence downloads or derived datasets following" in source
@@ -93,6 +107,9 @@ def test_dive_keeps_all_spec_panels() -> None:
     assert "Early patch flock on" in source
     assert "All semantic trails on" in source
     assert "grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr)" in source
+    assert ".panel-inspector {\n      order: -1;" in source
+    assert ".panel-migration-map {\n      order: 0;" in source
+    assert "height: 230px;" in source
     assert "control-strip" not in source
     assert "Animate Migration" not in source
     assert "Feature feather" not in source
@@ -175,13 +192,13 @@ def test_dive_keeps_all_spec_panels() -> None:
     assert "MotherDuck AI SQL" in source
     assert "MotherDuck-specific preview surface" in source
     assert "DuckDB 1.5.0 Variegata introduced built-in GEOMETRY" in source
-    assert "DuckDB 1.4.0 Andium" in source
     assert "DuckDB 1.3.0 Ossivalis" in source
-    assert "DuckDB 1.2.0 Histrionicus" in source
     assert "read_json + read_blob image bytes" in source
     assert "Dives as code" in source
     assert "GEO + image ingestion path" in source
-    assert "release-note embeddings" in source
+    assert "VARIANT + lakehouse workflows" not in source
+    assert "Encryption, MERGE, Iceberg writes" not in source
+    assert "Multibyte delimiter / duck emoji CSV" not in source
     assert "SQL flight recorder" in source
     assert "Wildest Migration Postcards" in source
     assert "Computed drift exhibit" in source
@@ -192,6 +209,8 @@ def test_dive_keeps_all_spec_panels() -> None:
     assert "duck-photo" in source
     assert "duck-photo-emoji" in source
     assert "🦆" in source
+    assert "Oops! Duck has flown away :(" in source
+    assert "Duck image placeholder" not in source
     assert "inspector-note" not in source
     assert "metric-stack" not in source
     assert "MetricRibbon" not in source
@@ -221,6 +240,79 @@ def test_basemap_geojson_is_loaded_from_data_file() -> None:
     assert "Persisted basemap GeoJSON" in source
     assert "basemap_geojson" in preview
     assert "ne_110m_land.geojson" in preview
+
+
+def test_species_conservation_status_badges_are_seeded_and_joined() -> None:
+    source = read("dives/what-the-duck/what-the-duck.tsx")
+    schema = read("sql/00_schema.sql")
+    seed_sql = read("sql/01_seed_from_csv.sql")
+    views = read("sql/04_views.sql")
+    preview = read(".dive-preview/src/md-sdk.tsx")
+    loader = read("scripts/load_motherduck.py")
+    status_seed = read("data/seed/species_conservation_status.csv")
+
+    assert "CREATE TABLE IF NOT EXISTS what_the_duck.species_conservation_status" in schema
+    for column in [
+        "scientific_name TEXT PRIMARY KEY",
+        "status_code TEXT",
+        "status_label TEXT",
+        "status_authority TEXT",
+        "source_url TEXT",
+        "source_citation TEXT",
+        "accessed_on DATE",
+    ]:
+        assert column in schema
+    assert "species_conservation_status.csv" in seed_sql
+    assert "LEFT JOIN what_the_duck.species_conservation_status cs" in views
+    assert "cs.status_code AS conservation_status_code" in views
+    assert "conservationStatusCSV" in preview
+    assert "conservationStatusByScientificName" in preview
+    assert "conservation statuses" in loader
+    assert "Bucephala ossivalis,EX,Extinct,Curated atlas label" in status_seed
+    assert "Anas nivis,FICTIONAL,Fictional,Curated atlas label" in status_seed
+    assert "Tadorna variegata,LC,Least Concern,IUCN Red List,https://www.iucnredlist.org/species/22680015/265006165" in status_seed
+    assert "Melanitta fusca,VU,Vulnerable,IUCN Red List" in status_seed
+    assert "Oxyura leucocephala,EN,Endangered,IUCN Red List" in status_seed
+    assert "Somateria mollissima,NT,Near Threatened,IUCN Red List" in status_seed
+    assert "status-lc" in source
+    assert "status-ex" in source
+    assert "status-fictional" in source
+    assert ".status-ex span" in source
+    assert "background: #2f2841" in source
+    assert "linear-gradient(135deg, #ffe7f3" in source
+
+
+def test_species_fun_facts_are_seeded_joined_and_linked() -> None:
+    source = read("dives/what-the-duck/what-the-duck.tsx")
+    schema = read("sql/00_schema.sql")
+    seed_sql = read("sql/01_seed_from_csv.sql")
+    views = read("sql/04_views.sql")
+    preview = read(".dive-preview/src/md-sdk.tsx")
+    loader = read("scripts/load_motherduck.py")
+    fun_facts = read("data/seed/species_fun_facts.csv")
+
+    assert "CREATE TABLE IF NOT EXISTS what_the_duck.species_fun_facts" in schema
+    assert "species_fun_facts.csv" in seed_sql
+    assert "LEFT JOIN what_the_duck.species_fun_facts ff" in views
+    assert "ff.fact_text AS fun_fact_text" in views
+    assert "ff.source_label AS fun_fact_source_label" in views
+    assert "ff.source_url AS fun_fact_source_url" in views
+    assert "speciesFunFactsCSV" in preview
+    assert "funFactByScientificName" in preview
+    assert "function parseCSVLine" in preview
+    assert "fun_fact_text" in preview
+    assert "species fun facts" in loader
+    assert "duck-fun-fact" in source
+    assert "duck-observation-note" in source
+    assert "fact-citation-link" in source
+    assert "Field fact:" not in source
+    assert "fun_fact_source_url" in source
+    assert "fun_fact_source_label" in source
+    assert "?utm_source=chatgpt.com" not in fun_facts
+    assert "https://www.allaboutbirds.org/guide/Mallard/overview" in fun_facts
+    assert "https://www.guinnessworldrecords.com/world-records/118493-fastest-duck-%E2%80%93-in-flight" in fun_facts
+    footer_source = source[source.index("function CitationFooter"):source.index("function LoadingDuck")]
+    assert "All About Birds" not in footer_source
 
 
 def test_preview_drops_creative_evidence_ledger_mock() -> None:
@@ -271,10 +363,13 @@ def test_gbif_photo_thumbnails_are_persisted_as_data_urls() -> None:
     assert "r.gbif_taxon_key" in views
     assert "def persist_photo_thumbnails" in source
     assert "read_json(?)" in source
+    assert "media_rows AS" in source
+    assert "SELECT unnest(occ.media) AS media" in source
     assert "read_blob(" in source
     assert "'data:image/jpeg;base64,' || to_base64(content)" in source
     assert "--photos-only" in source
     assert "--photo-limit-per-species" in source
+    assert "--photo-versions" in source
     assert "time.sleep(sleep_seconds)" in source
     assert "photo thumbnails" in source
     assert "photo_thumbs" in preview
@@ -283,11 +378,33 @@ def test_gbif_photo_thumbnails_are_persisted_as_data_urls() -> None:
 
 def test_variegata_uses_curated_homepage_gbif_photo_first() -> None:
     source = read("dives/what-the-duck/what-the-duck.tsx")
+    loader = read("scripts/load_motherduck.py")
+    featured = read("data/seed/featured_photo_sources.csv")
 
     assert "const FEATURED_PHOTO_SOURCES" in source
     assert '"Tadorna variegata": "https://inaturalist-open-data.s3.amazonaws.com/photos/605528565/small.jpg"' in source
+    for scientific_name, photo_url in [
+        ("Histrionicus histrionicus", "https://inaturalist-open-data.s3.amazonaws.com/photos/605140106/small.jpg"),
+        ("Oxyura leucocephala", "https://inaturalist-open-data.s3.amazonaws.com/photos/605158629/small.jpg"),
+        ("Oxyura ferruginea", "https://inaturalist-open-data.s3.amazonaws.com/photos/607299328/small.jpg"),
+        ("Anas gibberifrons", "https://inaturalist-open-data.s3.amazonaws.com/photos/617710208/small.jpg"),
+        ("Anas platyrhynchos", "https://inaturalist-open-data.s3.amazonaws.com/photos/604747163/small.jpg"),
+        ("Somateria mollissima", "https://inaturalist-open-data.s3.amazonaws.com/photos/605393867/small.jpg"),
+        ("Oxyura jamaicensis", "https://inaturalist-open-data.s3.amazonaws.com/photos/604865990/small.jpg"),
+        ("Chenonetta jubata", "https://inaturalist-open-data.s3.amazonaws.com/photos/605727553/small.jpg"),
+        ("Mergus serrator", "https://inaturalist-open-data.s3.amazonaws.com/photos/604651652/small.jpg"),
+        ("Spatula clypeata", "https://inaturalist-open-data.s3.amazonaws.com/photos/605289480/small.jpg"),
+    ]:
+        assert f'"{scientific_name}": "{photo_url}"' in source
+        assert f"{scientific_name},{photo_url}" in featured
     assert "ORDER BY CASE" in source
     assert "FEATURED_PHOTO_SOURCES[selectedRelease?.scientific_name" in source
+    assert "def read_featured_photo_sources" in loader
+    assert "featured_photo_sources.csv" in loader
+    assert "is_preferred = thumb in preferred_sources" in loader
+    assert "candidates.sort(key=lambda item: (item['source_url'] not in preferred_sources" in loader
+    assert "versions=photo_versions or None" in loader
+    assert "DELETE FROM {schema}.photo_thumbs" in loader
 
 
 def test_ui_follows_motherduck_notebook_style() -> None:
@@ -304,8 +421,8 @@ def test_ui_follows_motherduck_notebook_style() -> None:
         assert token in source
 
     assert "backdrop-filter" not in source
-    assert "linear-gradient(" not in source
     assert "radial-gradient(" not in source
+    assert "linear-gradient(" in source
     assert "font-size: clamp" not in source
     assert "letter-spacing: -" not in source
 

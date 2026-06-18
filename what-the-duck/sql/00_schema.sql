@@ -20,6 +20,23 @@ CREATE TABLE IF NOT EXISTS what_the_duck.duckdb_releases (
   gbif_taxon_key BIGINT
 );
 
+CREATE TABLE IF NOT EXISTS what_the_duck.species_conservation_status (
+  scientific_name TEXT PRIMARY KEY,
+  status_code TEXT,
+  status_label TEXT,
+  status_authority TEXT,
+  source_url TEXT,
+  source_citation TEXT,
+  accessed_on DATE
+);
+
+CREATE TABLE IF NOT EXISTS what_the_duck.species_fun_facts (
+  scientific_name TEXT PRIMARY KEY,
+  fact_text TEXT,
+  source_label TEXT,
+  source_url TEXT
+);
+
 CREATE TABLE IF NOT EXISTS what_the_duck.release_feature_tags (
   version TEXT,
   tag TEXT,

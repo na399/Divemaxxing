@@ -15,10 +15,23 @@ SELECT
   r.release_url,
   r.taxonomy_match_status,
   r.gbif_taxon_key,
+  cs.status_code AS conservation_status_code,
+  cs.status_label AS conservation_status_label,
+  cs.status_authority AS conservation_status_authority,
+  cs.source_url AS conservation_source_url,
+  cs.source_citation AS conservation_source_citation,
+  cs.accessed_on AS conservation_accessed_on,
+  ff.fact_text AS fun_fact_text,
+  ff.source_label AS fun_fact_source_label,
+  ff.source_url AS fun_fact_source_url,
   COALESCE(string_agg(t.tag, ', ' ORDER BY t.tag), '') AS primary_feature_tags
 FROM what_the_duck.duckdb_releases r
 LEFT JOIN what_the_duck.release_feature_tags t
   ON r.version = t.version
+LEFT JOIN what_the_duck.species_conservation_status cs
+  ON r.scientific_name = cs.scientific_name
+LEFT JOIN what_the_duck.species_fun_facts ff
+  ON r.scientific_name = ff.scientific_name
 GROUP BY ALL;
 
 CREATE OR REPLACE VIEW what_the_duck.v_semantic_map AS

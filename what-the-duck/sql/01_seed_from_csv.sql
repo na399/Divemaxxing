@@ -23,6 +23,27 @@ SELECT
   NULLIF(CAST(gbif_taxon_key AS VARCHAR), '')::BIGINT
 FROM read_csv_auto('${DATA_DIR}/duckdb_releases.csv', header = true, ignore_errors = true);
 
+DELETE FROM what_the_duck.species_conservation_status;
+INSERT INTO what_the_duck.species_conservation_status
+SELECT
+  scientific_name,
+  status_code,
+  status_label,
+  status_authority,
+  source_url,
+  source_citation,
+  CAST(accessed_on AS DATE)
+FROM read_csv_auto('${DATA_DIR}/species_conservation_status.csv', header = true);
+
+DELETE FROM what_the_duck.species_fun_facts;
+INSERT INTO what_the_duck.species_fun_facts
+SELECT
+  scientific_name,
+  fact_text,
+  source_label,
+  source_url
+FROM read_csv_auto('${DATA_DIR}/species_fun_facts.csv', header = true);
+
 DELETE FROM what_the_duck.release_feature_tags;
 INSERT INTO what_the_duck.release_feature_tags
 SELECT version, tag, tag_weight::INTEGER, evidence_text

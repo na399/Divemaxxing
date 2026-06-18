@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { countrySummary, mapPoints, releaseCards, releaseEmbeddingStages, semanticEntities } from "./mockData";
 import basemapGeoJSONText from "../../data/basemaps/ne_110m_land.geojson?raw";
+import conservationStatusCSV from "../../data/seed/species_conservation_status.csv?raw";
+import speciesFunFactsCSV from "../../data/seed/species_fun_facts.csv?raw";
 
 type QueryState<T> = { data: T[]; isLoading: boolean; error: Error | null };
 
@@ -45,6 +47,46 @@ function extractScientificName(sql: string): string | null {
   const m = sql.match(/scientific_name\s*=\s*'([^']+)'/i);
   return m ? m[1].replace(/''/g, "'") : null;
 }
+
+function parseCSVRows(csv: string): Record<string, string>[] {
+  const lines = csv.trim().split(/\r?\n/);
+  const headers = lines.length ? parseCSVLine(lines.shift() || "") : [];
+  return lines.filter(Boolean).map((line) => {
+    const values = parseCSVLine(line);
+    return Object.fromEntries(headers.map((header, idx) => [header, values[idx] || ""]));
+  });
+}
+
+function parseCSVLine(line: string): string[] {
+  const values: string[] = [];
+  let current = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i += 1) {
+    const char = line[i];
+    const next = line[i + 1];
+    if (char === '"' && inQuotes && next === '"') {
+      current += '"';
+      i += 1;
+    } else if (char === '"') {
+      inQuotes = !inQuotes;
+    } else if (char === "," && !inQuotes) {
+      values.push(current);
+      current = "";
+    } else {
+      current += char;
+    }
+  }
+  values.push(current);
+  return values;
+}
+
+const conservationStatusByScientificName = new Map(
+  parseCSVRows(conservationStatusCSV).map((row) => [row.scientific_name, row])
+);
+
+const funFactByScientificName = new Map(
+  parseCSVRows(speciesFunFactsCSV).map((row) => [row.scientific_name, row])
+);
 
 const STAGE_LABELS: Record<string, string> = {
   name_only: "Codename",
@@ -111,6 +153,15 @@ function releaseRows() {
     is_lts: r.is_lts === true || r.is_lts === "True" || r.is_lts === "true",
     is_fictional: r.is_fictional === true || r.is_fictional === "True" || r.is_fictional === "true",
     is_extinct: r.is_extinct === true || r.is_extinct === "True" || r.is_extinct === "true",
+    conservation_status_code: conservationStatusByScientificName.get(r.scientific_name)?.status_code || "",
+    conservation_status_label: conservationStatusByScientificName.get(r.scientific_name)?.status_label || "",
+    conservation_status_authority: conservationStatusByScientificName.get(r.scientific_name)?.status_authority || "",
+    conservation_source_url: conservationStatusByScientificName.get(r.scientific_name)?.source_url || "",
+    conservation_source_citation: conservationStatusByScientificName.get(r.scientific_name)?.source_citation || "",
+    conservation_accessed_on: conservationStatusByScientificName.get(r.scientific_name)?.accessed_on || "",
+    fun_fact_text: funFactByScientificName.get(r.scientific_name)?.fact_text || "",
+    fun_fact_source_label: funFactByScientificName.get(r.scientific_name)?.source_label || "",
+    fun_fact_source_url: funFactByScientificName.get(r.scientific_name)?.source_url || "",
     primary_feature_tags: r.feature_tags_text?.split("|").sort().join(", ") || ""
   })).sort((a: any, b: any) => String(b.release_date).localeCompare(String(a.release_date)));
 }

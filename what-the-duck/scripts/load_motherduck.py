@@ -10,6 +10,7 @@ The script connects to md:<database> and runs schema + seed + views.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import re
@@ -134,6 +135,21 @@ def hydrate_release_taxon_keys_from_manifest(con, safe_database: str, root: Path
     print(f'Hydrated GBIF taxon keys from {manifest_path.name}: {len(rows)} candidate releases.')
 
 
+def read_featured_photo_sources(root: Path) -> dict[str, set[str]]:
+    path = root / 'data' / 'seed' / 'featured_photo_sources.csv'
+    if not path.exists():
+        return {}
+    with path.open(newline='', encoding='utf-8') as handle:
+        rows = csv.DictReader(handle)
+        featured: dict[str, set[str]] = {}
+        for row in rows:
+            scientific_name = (row.get('scientific_name') or '').strip()
+            source_url = thumbnail_url(row.get('source_url'))
+            if scientific_name and source_url:
+                featured.setdefault(scientific_name, set()).add(source_url)
+        return featured
+
+
 def persist_basemap_geojson(con, safe_database: str, root: Path) -> None:
     try:
         import pandas as pd
@@ -173,6 +189,7 @@ def persist_photo_thumbnails(
     per_species: int = 4,
     sleep_seconds: float = 1.2,
     species_limit: int | None = None,
+    versions: set[str] | None = None,
 ) -> None:
     try:
         import pandas as pd
@@ -182,7 +199,7 @@ def persist_photo_thumbnails(
     hydrate_release_taxon_keys_from_manifest(con, safe_database, root)
     schema = f'{safe_database}.what_the_duck'
     species_sql = f"""
-        SELECT scientific_name, common_name, codename, gbif_taxon_key
+        SELECT version, scientific_name, common_name, codename, gbif_taxon_key
         FROM {schema}.duckdb_releases
         WHERE gbif_taxon_key IS NOT NULL
           AND COALESCE(is_fictional, false) = false
@@ -190,13 +207,16 @@ def persist_photo_thumbnails(
         ORDER BY release_date DESC
     """
     species_rows = con.execute(species_sql).fetchall()
+    if versions:
+        species_rows = [row for row in species_rows if str(row[0]) in versions]
     if species_limit is not None:
         species_rows = species_rows[:species_limit]
     if not species_rows:
         raise SystemExit('No living releases with GBIF taxon keys found. Run the main load first.')
 
     photo_rows: list[dict[str, str]] = []
-    for idx, (scientific_name, common_name, codename, taxon_key) in enumerate(species_rows, start=1):
+    featured_sources = read_featured_photo_sources(root)
+    for idx, (_version, scientific_name, common_name, codename, taxon_key) in enumerate(species_rows, start=1):
         url = (
             'https://api.gbif.org/v1/occurrence/search'
             f'?taxonKey={int(taxon_key)}'
@@ -209,27 +229,35 @@ def persist_photo_thumbnails(
             WITH payload AS (
               SELECT unnest(results) AS occ
               FROM read_json(?)
+            ),
+            media_rows AS (
+              SELECT unnest(occ.media) AS media
+              FROM payload
+              WHERE occ.media IS NOT NULL
+                AND len(occ.media) > 0
             )
             SELECT
-              occ.media[1].identifier::VARCHAR AS identifier,
-              occ.media[1].license::VARCHAR AS license,
-              COALESCE(NULLIF(occ.media[1].creator::VARCHAR, ''), 'Unknown') AS creator,
-              occ.media[1].format::VARCHAR AS format
-            FROM payload
-            WHERE occ.media IS NOT NULL
-              AND len(occ.media) > 0
+              media.identifier::VARCHAR AS identifier,
+              media.license::VARCHAR AS license,
+              COALESCE(NULLIF(media.creator::VARCHAR, ''), 'Unknown') AS creator,
+              media.format::VARCHAR AS format
+            FROM media_rows
             LIMIT 40;
             """,
             [url],
         ).fetchall()
         candidates: list[dict[str, str]] = []
         seen_urls: set[str] = set()
+        preferred_sources = featured_sources.get(str(scientific_name), set())
         for identifier, license_value, creator, media_format in rows:
             license_name = normalize_cc_license(license_value)
             thumb = thumbnail_url(identifier)
             if not license_name or not thumb or thumb in seen_urls:
                 continue
             if media_format and not str(media_format).lower().startswith('image/'):
+                continue
+            is_preferred = thumb in preferred_sources
+            if len(candidates) >= per_species and not is_preferred:
                 continue
             seen_urls.add(thumb)
             candidates.append({
@@ -238,8 +266,7 @@ def persist_photo_thumbnails(
                 'creator': str(creator or 'Unknown'),
                 'license': license_name,
             })
-            if len(candidates) >= per_species:
-                break
+        candidates.sort(key=lambda item: (item['source_url'] not in preferred_sources, item['source_url']))
 
         fetched = fetch_photo_data_urls(con, candidates)
         photo_rows.extend(fetched)
@@ -252,17 +279,37 @@ def persist_photo_thumbnails(
 
     con.register('wtd_photo_thumbs_df', pd.DataFrame(photo_rows))
     try:
-        con.execute(f"""
-            CREATE OR REPLACE TABLE {schema}.photo_thumbs AS
-            SELECT
-              scientific_name::VARCHAR AS scientific_name,
-              data_url::VARCHAR AS data_url,
-              creator::VARCHAR AS creator,
-              license::VARCHAR AS license,
-              source_url::VARCHAR AS source_url,
-              current_timestamp AS loaded_at
-            FROM wtd_photo_thumbs_df;
-        """)
+        if versions:
+            con.execute(f"""
+                DELETE FROM {schema}.photo_thumbs
+                WHERE scientific_name IN (
+                  SELECT DISTINCT scientific_name::VARCHAR
+                  FROM wtd_photo_thumbs_df
+                );
+            """)
+            con.execute(f"""
+                INSERT INTO {schema}.photo_thumbs
+                SELECT
+                  scientific_name::VARCHAR AS scientific_name,
+                  data_url::VARCHAR AS data_url,
+                  creator::VARCHAR AS creator,
+                  license::VARCHAR AS license,
+                  source_url::VARCHAR AS source_url,
+                  current_timestamp AS loaded_at
+                FROM wtd_photo_thumbs_df;
+            """)
+        else:
+            con.execute(f"""
+                CREATE OR REPLACE TABLE {schema}.photo_thumbs AS
+                SELECT
+                  scientific_name::VARCHAR AS scientific_name,
+                  data_url::VARCHAR AS data_url,
+                  creator::VARCHAR AS creator,
+                  license::VARCHAR AS license,
+                  source_url::VARCHAR AS source_url,
+                  current_timestamp AS loaded_at
+                FROM wtd_photo_thumbs_df;
+            """)
     finally:
         con.unregister('wtd_photo_thumbs_df')
     print(f'Persisted GBIF photo thumbnails: {len(photo_rows)} rows across {len(species_rows)} species.')
@@ -528,6 +575,8 @@ def smoke_checks(con, safe_database: str) -> None:
     schema = f'{safe_database}.what_the_duck'
     checks = {
         'releases': f'SELECT COUNT(*) FROM {schema}.duckdb_releases',
+        'conservation statuses': f'SELECT COUNT(*) FROM {schema}.species_conservation_status',
+        'species fun facts': f'SELECT COUNT(*) FROM {schema}.species_fun_facts',
         'semantic entities': f'SELECT COUNT(*) FROM {schema}.semantic_entities',
         'release embedding stages': f'SELECT COUNT(*) FROM {schema}.release_embedding_stages',
         'map points': f'SELECT COUNT(*) FROM {schema}.v_map_points',
@@ -611,6 +660,7 @@ def main() -> None:
     parser.add_argument('--photo-limit-per-species', type=int, default=4, help='Maximum GBIF thumbnails to persist per living species')
     parser.add_argument('--photo-sleep', type=float, default=1.2, help='Seconds to sleep between GBIF species photo requests')
     parser.add_argument('--photo-species-limit', type=int, default=None, help='Optional cap on species fetched during photo refresh')
+    parser.add_argument('--photo-versions', default='', help='Comma-separated release versions to refresh in photo_thumbs without replacing other species')
     args = parser.parse_args()
 
     token = os.getenv('MOTHERDUCK_TOKEN') or os.getenv('motherduck_token')
@@ -640,6 +690,7 @@ def main() -> None:
     if args.photos_only:
         sql = (root / 'sql' / '00_schema.sql').read_text(encoding='utf-8')
         con.execute(qualify_sql(sql, safe_database))
+        photo_versions = {version.strip() for version in args.photo_versions.split(',') if version.strip()}
         persist_photo_thumbnails(
             con,
             safe_database,
@@ -647,6 +698,7 @@ def main() -> None:
             per_species=args.photo_limit_per_species,
             sleep_seconds=args.photo_sleep,
             species_limit=args.photo_species_limit,
+            versions=photo_versions or None,
         )
         rows = con.execute(f'SELECT COUNT(*), COUNT(DISTINCT scientific_name) FROM {safe_database}.what_the_duck.photo_thumbs;').fetchone()
         print(f'Photos-only load complete: rows={rows[0]}, species={rows[1]}')
@@ -674,6 +726,7 @@ def main() -> None:
         print('Skipped embedding persistence.')
 
     if args.load_photos:
+        photo_versions = {version.strip() for version in args.photo_versions.split(',') if version.strip()}
         persist_photo_thumbnails(
             con,
             safe_database,
@@ -681,6 +734,7 @@ def main() -> None:
             per_species=args.photo_limit_per_species,
             sleep_seconds=args.photo_sleep,
             species_limit=args.photo_species_limit,
+            versions=photo_versions or None,
         )
 
     smoke_checks(con, safe_database)
