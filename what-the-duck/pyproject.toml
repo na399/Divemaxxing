@@ -1,0 +1,14 @@
+[project]
+name = "what-the-duck"
+version = "0.1.0"
+description = "Duckmaxxing: tracing how wild ducks turn into digital ducks semantically."
+requires-python = ">=3.10"
+dependencies = [
+  "duckdb>=1.1.0",
+  "requests>=2.31.0",
+  "numpy>=1.26.0",
+  "scikit-learn>=1.4.0"
+]
+
+[tool.ruff]
+line-length = 120

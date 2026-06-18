@@ -1,0 +1,126 @@
+version,codename,stage_order,stage_name,stage_label,embedded_text,x_umap,y_umap
+1.5.0,Variegata,1,name_only,Name only,Variegata,-0.0949,-0.0655
+1.5.0,Variegata,2,scientific_name,Scientific name,Tadorna variegata,-0.6049,0.3945
+1.5.0,Variegata,3,bird_context,Bird context,Paradise shelduck (Tadorna variegata): Endemic to New Zealand; this is the release duck that actually makes the atlas look suspiciously scenic.,-0.7749,0.2145
+1.5.0,Variegata,4,release_context,Release context,DuckDB 1.5.0 codenamed Variegata after Tadorna variegata / Paradise shelduck,0.2751,-0.1455
+1.5.0,Variegata,5,feature_context,Feature context,"DuckDB 1.5.0 Variegata: Friendly CLI refresh with dynamic prompts and pager; support for VARIANT; built-in GEOMETRY type; read_duckdb; ODBC scanner; Azure write support; updates across DuckLake, Delta, and Iceberg workflows.",0.8051,-0.3455
+1.4.0,Andium,1,name_only,Name only,Andium,-0.1605,-0.0298
+1.4.0,Andium,2,scientific_name,Scientific name,Anas andium,-0.6705,0.4302
+1.4.0,Andium,3,bird_context,Bird context,"Andean teal (Anas andium): Andean highlands of Colombia, Venezuela, and Ecuador.",-0.8405,0.2502
+1.4.0,Andium,4,release_context,Release context,DuckDB 1.4.0 codenamed Andium after Anas andium / Andean teal,0.2095,-0.1098
+1.4.0,Andium,5,feature_context,Feature context,DuckDB 1.4.0 Andium: First Long-Term Support line with one year of community support; database encryption; MERGE statement; Iceberg writes; a stability-oriented release with real production plumage.,0.7495,-0.3098
+1.3.0,Ossivalis,1,name_only,Name only,Ossivalis,-0.0774,0.0518
+1.3.0,Ossivalis,2,scientific_name,Scientific name,Bucephala ossivalis,-0.5874,0.7618
+1.3.0,Ossivalis,3,bird_context,Bird context,"Fossil goldeneye ancestor (Bucephala ossivalis): Extinct ancestor of goldeneye ducks; no modern distribution map. Extinct duck, still queryable.",-0.7574,0.5818
+1.3.0,Ossivalis,4,release_context,Release context,DuckDB 1.3.0 codenamed Ossivalis after Bucephala ossivalis / Fossil goldeneye ancestor,0.2926,-0.0282
+1.3.0,Ossivalis,5,feature_context,Feature context,DuckDB 1.3.0 Ossivalis: External file cache; direct CLI queries over files; TRY expression; struct schema update; ATTACH OR REPLACE; UUIDv7; secret expressions; UNPACK; spatial join operator; Parquet and multifile-reader rework.,0.8426,-0.2282
+1.2.0,Histrionicus,1,name_only,Name only,Histrionicus,-0.0494,-0.0544
+1.2.0,Histrionicus,2,scientific_name,Scientific name,Histrionicus histrionicus,-0.5594,0.4056
+1.2.0,Histrionicus,3,bird_context,Bird context,"Harlequin duck (Histrionicus histrionicus): Cold fast-flowing streams and rocky coasts across northern North America, Greenland, Iceland, and northeastern Asia.",-0.7294,0.2256
+1.2.0,Histrionicus,4,release_context,Release context,DuckDB 1.2.0 codenamed Histrionicus after Histrionicus histrionicus / Harlequin duck,0.3206,-0.1344
+1.2.0,Histrionicus,5,feature_context,Feature context,DuckDB 1.2.0 Histrionicus: Explicit storage versions; indexing updates; CSV and Parquet improvements; CLI improvements; Friendly SQL work; extension C API; musl extensions; Zstd compression; multibyte delimiters including the duck emoji.,0.8806,-0.3344
+1.1.0,Eatoni,1,name_only,Name only,Eatoni,-0.1341,-0.0646
+1.1.0,Eatoni,2,scientific_name,Scientific name,Anas eatoni,-0.6441,0.3954
+1.1.0,Eatoni,3,bird_context,Bird context,"Eaton's pintail (Anas eatoni): Remote southern Indian Ocean islands, especially Kerguelen and Crozet. Excellent duck, terrible commute.",-0.8141,0.2154
+1.1.0,Eatoni,4,release_context,Release context,DuckDB 1.1.0 codenamed Eatoni after Anas eatoni / Eaton's pintail,0.2359,-0.1446
+1.1.0,Eatoni,5,feature_context,Feature context,DuckDB 1.1.0 Eatoni: Community extensions; stricter scalar subquery behavior; IEEE-754 division behavior; dynamic filter pushdown from joins; early post-1.0 ecosystem growth.,0.8059,-0.3446
+1.0.0,Nivis,1,name_only,Name only,Nivis,-0.1706,0.021
+1.0.0,Nivis,2,scientific_name,Scientific name,Anas nivis,-0.6106,0.831
+1.0.0,Nivis,3,bird_context,Bird context,Snow Duck (Anas nivis): Fictional Snow Duck; a stability-release nod rather than a living species. The map badge wears a tiny lab coat and refuses coordinates.,-0.7806,0.651
+1.0.0,Nivis,4,release_context,Release context,DuckDB 1.0.0 codenamed Nivis after Anas nivis / Snow Duck,0.1994,-0.059
+1.0.0,Nivis,5,feature_context,Feature context,DuckDB 1.0.0 Nivis: Stability-focused 1.0 release; storage-format compatibility guarantees going forward; SQL and C API stability posture; Snow Duck release mythology; binary hash Easter egg starts with 0x1f986.,0.7794,-0.259
+0.10.0,Fusca,1,name_only,Name only,Fusca,-0.2052,-0.0342
+0.10.0,Fusca,2,scientific_name,Scientific name,Melanitta fusca,-0.7152,0.4258
+0.10.0,Fusca,3,bird_context,Bird context,Velvet scoter (Melanitta fusca): Northern Eurasian sea duck; breeds around boreal freshwater and winters on coasts.,-0.8852,0.2458
+0.10.0,Fusca,4,release_context,Release context,DuckDB 0.10.0 codenamed Fusca after Melanitta fusca / Velvet scoter,0.1648,-0.1142
+0.10.0,Fusca,5,feature_context,Feature context,DuckDB 0.10.0 Fusca: Storage backward compatibility work; CSV reader rework; fixed-length arrays; multi-database support; secret manager; temporary memory manager; ALP compression; CLI improvements.,0.7548,-0.3142
+0.9.0,Undulata,1,name_only,Name only,Undulata,-0.093,0.0281
+0.9.0,Undulata,2,scientific_name,Scientific name,Anas undulata,-0.603,0.4881
+0.9.0,Undulata,3,bird_context,Bird context,"Yellow-billed duck (Anas undulata): Southern and eastern Africa; wetlands, lakes, marshes, and slow rivers.",-0.773,0.3081
+0.9.0,Undulata,4,release_context,Release context,DuckDB 0.9.0 codenamed Undulata after Anas undulata / Yellow-billed duck,0.277,-0.0519
+0.9.0,Undulata,5,feature_context,Feature context,DuckDB 0.9.0 Undulata: Out-of-core hash aggregate; storage and index improvements; DuckDB-Wasm extensions; extension auto-loading; AWS and Azure support; Iceberg support; PySpark-compatible API.,0.877,-0.2519
+0.8.0,Fulvigula,1,name_only,Name only,Fulvigula,-0.1703,0.0361
+0.8.0,Fulvigula,2,scientific_name,Scientific name,Anas fulvigula,-0.6803,0.4961
+0.8.0,Fulvigula,3,bird_context,Bird context,"Mottled duck (Anas fulvigula): Gulf Coast and Florida wetlands in the United States, with scattered coastal marsh habitats.",-0.8503,0.3161
+0.8.0,Fulvigula,4,release_context,Release context,DuckDB 0.8.0 codenamed Fulvigula after Anas fulvigula / Mottled duck,0.1997,-0.0439
+0.8.0,Fulvigula,5,feature_context,Feature context,DuckDB 0.8.0 Fulvigula: PIVOT and UNPIVOT; parallel import/export improvements; time-series joins; recursive globbing; lazy storage metadata loading; Python UDFs; ADBC; Swift integration.,0.8097,-0.2439
+0.7.0,Labradorius,1,name_only,Name only,Labradorius,-0.0643,-0.0688
+0.7.0,Labradorius,2,scientific_name,Scientific name,Camptorhynchus labradorius,-0.5743,0.6412
+0.7.0,Labradorius,3,bird_context,Bird context,Labrador duck (Camptorhynchus labradorius): Extinct North American sea duck; historically associated with the Atlantic coast. No modern GBIF range should be implied.,-0.7443,0.4612
+0.7.0,Labradorius,4,release_context,Release context,DuckDB 0.7.0 codenamed Labradorius after Camptorhynchus labradorius / Labrador duck,0.3057,-0.1488
+0.7.0,Labradorius,5,feature_context,Feature context,DuckDB 0.7.0 Labradorius: JSON ingestion; partitioned Parquet and CSV export; parallel writing; ATTACH and multi-database support; SQLite back-end; upsert; lateral joins; positional joins; Python query-building improvements.,0.9257,-0.3488
+0.6.0,Oxyura,1,name_only,Name only,Oxyura,-0.065,0.0557
+0.6.0,Oxyura,2,scientific_name,Scientific name,Oxyura leucocephala,-0.575,0.5157
+0.6.0,Oxyura,3,bird_context,Bird context,White-headed duck (Oxyura leucocephala): Patchy distribution from western Mediterranean wetlands through parts of central Asia.,-0.745,0.3357
+0.6.0,Oxyura,4,release_context,Release context,DuckDB 0.6.0 codenamed Oxyura after Oxyura leucocephala / White-headed duck,0.305,-0.0243
+0.6.0,Oxyura,5,feature_context,Feature context,"DuckDB 0.6.0 Oxyura: Storage improvements; optimistic disk writing; parallel data loading; FSST, Chimp, and Patas compression; parallel CSV reader; parallel index creation; parallel count distinct; UNION type; FROM-first syntax; COLUMNS expression.",0.935,-0.2243
+0.5.0,Pulchellus,1,name_only,Name only,Pulchellus,-0.1488,-0.042
+0.5.0,Pulchellus,2,scientific_name,Scientific name,Nettapus pulchellus,-0.6588,0.418
+0.5.0,Pulchellus,3,bird_context,Bird context,Green pygmy goose (Nettapus pulchellus): Northern Australia and New Guinea freshwater wetlands.,-0.8288,0.238
+0.5.0,Pulchellus,4,release_context,Release context,DuckDB 0.5.0 codenamed Pulchellus after Nettapus pulchellus / Green pygmy goose,0.2212,-0.122
+0.5.0,Pulchellus,5,feature_context,Feature context,DuckDB 0.5.0 Pulchellus: Out-of-core hash join; ART index storage; join optimizer improvements; logical plan serialization; window operator scalability; parser extension support; signed extensions; Parquet filename and Hive partitioning support.,0.8612,-0.322
+0.4.0,Ferruginea,1,name_only,Name only,Ferruginea,-0.0377,-0.0094
+0.4.0,Ferruginea,2,scientific_name,Scientific name,Oxyura ferruginea,-0.5477,0.4506
+0.4.0,Ferruginea,3,bird_context,Bird context,Andean duck (Oxyura ferruginea): Andean wetlands of South America.,-0.7177,0.2706
+0.4.0,Ferruginea,4,release_context,Release context,DuckDB 0.4.0 codenamed Ferruginea after Oxyura ferruginea / Andean duck,0.3323,-0.0894
+0.4.0,Ferruginea,5,feature_context,Feature context,DuckDB 0.4.0 Ferruginea: Semantic versioning transition; table-function rework; query cancellation; parallel order-preserving materialization; WINDOW FILTER; HTTP read optimization; newline-delimited JSON reading; extension loading.,0.9823,-0.2894
+0.3.3,Sansaniensis,1,name_only,Name only,Sansaniensis,-0.1933,-0.0526
+0.3.3,Sansaniensis,2,scientific_name,Scientific name,Chenoanas sansaniensis,-0.7033,0.6574
+0.3.3,Sansaniensis,3,bird_context,Bird context,Fossil duck-goose relative (Chenoanas sansaniensis): Extinct fossil taxon; shown as a fossil badge rather than a living range.,-0.8733,0.4774
+0.3.3,Sansaniensis,4,release_context,Release context,DuckDB 0.3.3 codenamed Sansaniensis after Chenoanas sansaniensis / Fossil duck-goose relative,0.1767,-0.1326
+0.3.3,Sansaniensis,5,feature_context,Feature context,"DuckDB 0.3.3 Sansaniensis: Early patch release with dbplyr backend, JSON extension, S3 writes/glob, Node UDF support, dictionary compression, filtered aggregates, DESCRIBE, foreign keys, Julia client and C API extensions, NaN and Infinity support.",0.8367,-0.3326
+0.3.2,Gibberifrons,1,name_only,Name only,Gibberifrons,-0.0575,0.0387
+0.3.2,Gibberifrons,2,scientific_name,Scientific name,Anas gibberifrons,-0.5675,0.4987
+0.3.2,Gibberifrons,3,bird_context,Bird context,Sunda teal (Anas gibberifrons): Indonesia and nearby islands; wetlands and shallow waters.,-0.7375,0.3187
+0.3.2,Gibberifrons,4,release_context,Release context,DuckDB 0.3.2 codenamed Gibberifrons after Anas gibberifrons / Sunda teal,0.3125,-0.0413
+0.3.2,Gibberifrons,5,feature_context,Feature context,DuckDB 0.3.2 Gibberifrons: Early patch-era release; included for codename completeness and release-calendar archaeology.,0.9825,-0.2413
+0.3.1,Spectabilis,1,name_only,Name only,Spectabilis,-0.0647,0.0614
+0.3.1,Spectabilis,2,scientific_name,Scientific name,Somateria spectabilis,-0.5747,0.5214
+0.3.1,Spectabilis,3,bird_context,Bird context,King eider (Somateria spectabilis): Arctic coasts and tundra wetlands around the circumpolar north.,-0.7447,0.3414
+0.3.1,Spectabilis,4,release_context,Release context,DuckDB 0.3.1 codenamed Spectabilis after Somateria spectabilis / King eider,0.3053,-0.0186
+0.3.1,Spectabilis,5,feature_context,Feature context,DuckDB 0.3.1 Spectabilis: Early patch-era release; included for codename completeness and release-calendar archaeology.,0.9853,-0.2186
+0.3.0,Gracilis,1,name_only,Name only,Gracilis,-0.1135,0.1052
+0.3.0,Gracilis,2,scientific_name,Scientific name,Anas gracilis,-0.6235,0.5652
+0.3.0,Gracilis,3,bird_context,Bird context,"Grey teal (Anas gracilis): Australia, New Zealand, and nearby islands; wetlands and ephemeral water bodies.",-0.7935,0.3852
+0.3.0,Gracilis,4,release_context,Release context,DuckDB 0.3.0 codenamed Gracilis after Anas gracilis / Grey teal,0.2565,0.0252
+0.3.0,Gracilis,5,feature_context,Feature context,DuckDB 0.3.0 Gracilis: Early minor release; included as a codenamed milestone before DuckDB shifted codename policy at 0.4.0.,0.9365,-0.1748
+0.2.9,Platyrhynchos,1,name_only,Name only,Platyrhynchos,-0.1419,0.0294
+0.2.9,Platyrhynchos,2,scientific_name,Scientific name,Anas platyrhynchos,-0.6519,0.4894
+0.2.9,Platyrhynchos,3,bird_context,Bird context,"Mallard (Anas platyrhynchos): Widespread across North America, Europe, and Asia; probably judging our schema choices.",-0.8219,0.3094
+0.2.9,Platyrhynchos,4,release_context,Release context,DuckDB 0.2.9 codenamed Platyrhynchos after Anas platyrhynchos / Mallard,0.2281,-0.0506
+0.2.9,Platyrhynchos,5,feature_context,Feature context,DuckDB 0.2.9 Platyrhynchos: Early patch-era release; included for codename completeness and release-calendar archaeology.,0.9081,-0.2506
+0.2.8,Ceruttii,1,name_only,Name only,Ceruttii,-0.0607,0.0413
+0.2.8,Ceruttii,2,scientific_name,Scientific name,Histrionicus ceruttii,-0.5707,0.7513
+0.2.8,Ceruttii,3,bird_context,Bird context,Fossil harlequin duck relative (Histrionicus ceruttii): Extinct fossil taxon; no modern distribution map.,-0.7407,0.5713
+0.2.8,Ceruttii,4,release_context,Release context,DuckDB 0.2.8 codenamed Ceruttii after Histrionicus ceruttii / Fossil harlequin duck relative,0.3093,-0.0387
+0.2.8,Ceruttii,5,feature_context,Feature context,DuckDB 0.2.8 Ceruttii: Early patch-era release; included for codename completeness and release-calendar archaeology.,0.9893,-0.2387
+0.2.7,Mollissima,1,name_only,Name only,Mollissima,-0.0549,0.0339
+0.2.7,Mollissima,2,scientific_name,Scientific name,Somateria mollissima,-0.5649,0.4939
+0.2.7,Mollissima,3,bird_context,Bird context,Common eider (Somateria mollissima): North Atlantic and Arctic coasts.,-0.7349,0.3139
+0.2.7,Mollissima,4,release_context,Release context,DuckDB 0.2.7 codenamed Mollissima after Somateria mollissima / Common eider,0.3151,-0.0461
+0.2.7,Mollissima,5,feature_context,Feature context,DuckDB 0.2.7 Mollissima: Early patch-era release; included for codename completeness and release-calendar archaeology.,0.9951,-0.2461
+0.2.6,Jamaicensis,1,name_only,Name only,Jamaicensis,-0.0832,-0.0618
+0.2.6,Jamaicensis,2,scientific_name,Scientific name,Oxyura jamaicensis,-0.5932,0.3982
+0.2.6,Jamaicensis,3,bird_context,Bird context,"Ruddy duck (Oxyura jamaicensis): North America, with introduced populations in parts of Europe.",-0.7632,0.2182
+0.2.6,Jamaicensis,4,release_context,Release context,DuckDB 0.2.6 codenamed Jamaicensis after Oxyura jamaicensis / Ruddy duck,0.2868,-0.1418
+0.2.6,Jamaicensis,5,feature_context,Feature context,DuckDB 0.2.6 Jamaicensis: Early patch-era release; included for codename completeness and release-calendar archaeology.,0.9668,-0.3418
+0.2.5,Falcata,1,name_only,Name only,Falcata,-0.169,-0.0179
+0.2.5,Falcata,2,scientific_name,Scientific name,Mareca falcata,-0.679,0.4421
+0.2.5,Falcata,3,bird_context,Bird context,"Falcated duck (Mareca falcata): East Asia, breeding in Siberia and wintering toward eastern China, Korea, and Japan.",-0.849,0.2621
+0.2.5,Falcata,4,release_context,Release context,DuckDB 0.2.5 codenamed Falcata after Mareca falcata / Falcated duck,0.201,-0.0979
+0.2.5,Falcata,5,feature_context,Feature context,DuckDB 0.2.5 Falcata: Early patch-era release; included for codename completeness and release-calendar archaeology.,0.881,-0.2979
+0.2.4,Jubata,1,name_only,Name only,Jubata,-0.1956,-0.0281
+0.2.4,Jubata,2,scientific_name,Scientific name,Chenonetta jubata,-0.7056,0.4319
+0.2.4,Jubata,3,bird_context,Bird context,"Australian wood duck (Chenonetta jubata): Australia; open wetlands, grasslands, and farm dams.",-0.8756,0.2519
+0.2.4,Jubata,4,release_context,Release context,DuckDB 0.2.4 codenamed Jubata after Chenonetta jubata / Australian wood duck,0.1744,-0.1081
+0.2.4,Jubata,5,feature_context,Feature context,DuckDB 0.2.4 Jubata: Early patch-era release; included for codename completeness and release-calendar archaeology.,0.8544,-0.3081
+0.2.3,Serrator,1,name_only,Name only,Serrator,-0.1918,-0.02
+0.2.3,Serrator,2,scientific_name,Scientific name,Mergus serrator,-0.7018,0.44
+0.2.3,Serrator,3,bird_context,Bird context,"Red-breasted merganser (Mergus serrator): Northern North America and Eurasia, especially coasts and large lakes.",-0.8718,0.26
+0.2.3,Serrator,4,release_context,Release context,DuckDB 0.2.3 codenamed Serrator after Mergus serrator / Red-breasted merganser,0.1782,-0.1
+0.2.3,Serrator,5,feature_context,Feature context,DuckDB 0.2.3 Serrator: Early patch-era release; included for codename completeness and release-calendar archaeology.,0.8582,-0.3
+0.2.2,Clypeata,1,name_only,Name only,Clypeata,-0.0956,-0.0043
+0.2.2,Clypeata,2,scientific_name,Scientific name,Spatula clypeata,-0.6056,0.4557
+0.2.2,Clypeata,3,bird_context,Bird context,"Northern shoveler (Spatula clypeata): Widespread across North America, Europe, Asia, and parts of Africa in migration/winter.",-0.7756,0.2757
+0.2.2,Clypeata,4,release_context,Release context,DuckDB 0.2.2 codenamed Clypeata after Spatula clypeata / Northern shoveler,0.2744,-0.0843
+0.2.2,Clypeata,5,feature_context,Feature context,DuckDB 0.2.2 Clypeata: Earliest codenamed release in the release calendar list; included for codename completeness and Release Aviary ancestry.,0.9544,-0.2843

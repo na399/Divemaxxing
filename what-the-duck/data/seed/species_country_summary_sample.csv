@@ -1,0 +1,148 @@
+version,codename,scientific_name,common_name,country_code,country_name,occurrence_count,first_year,latest_year,centroid_lon,centroid_lat,summary_note
+1.5.0,Variegata,Tadorna variegata,Paradise shelduck,NZ,New Zealand,156373,2026,2026,171.7507606875,-42.517759675,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.5.0,Variegata,Tadorna variegata,Paradise shelduck,AU,AU,131,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.5.0,Variegata,Tadorna variegata,Paradise shelduck,NL,NL,49,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.5.0,Variegata,Tadorna variegata,Paradise shelduck,SE,SE,46,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.5.0,Variegata,Tadorna variegata,Paradise shelduck,BE,BE,22,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.5.0,Variegata,Tadorna variegata,Paradise shelduck,US,US,17,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.5.0,Variegata,Tadorna variegata,Paradise shelduck,GB,GB,11,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.5.0,Variegata,Tadorna variegata,Paradise shelduck,FR,FR,6,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.4.0,Andium,Anas andium,Andean teal,EC,Ecuador,13848,2025,2026,-78.71725731481482,-1.6482097592592593,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.4.0,Andium,Anas andium,Andean teal,CO,Colombia,10418,2025,2026,-74.54855523076922,4.851982076923077,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.4.0,Andium,Anas andium,Andean teal,VE,VE,555,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.4.0,Andium,Anas andium,Andean teal,PE,PE,11,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.4.0,Andium,Anas andium,Andean teal,DE,DE,2,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.2.0,Histrionicus,Histrionicus histrionicus,Harlequin duck,US,United States of America,270786,2026,2026,-90.58891551282052,42.72673330769231,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.2.0,Histrionicus,Histrionicus histrionicus,Harlequin duck,CA,Canada,132331,2026,2026,-111.12269412820514,47.60904730769231,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.2.0,Histrionicus,Histrionicus histrionicus,Harlequin duck,IS,IS,14803,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.2.0,Histrionicus,Histrionicus histrionicus,Harlequin duck,JP,JP,6001,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.2.0,Histrionicus,Histrionicus histrionicus,Harlequin duck,RU,RU,2479,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.2.0,Histrionicus,Histrionicus histrionicus,Harlequin duck,PM,PM,1038,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.2.0,Histrionicus,Histrionicus histrionicus,Harlequin duck,KR,"Korea, Republic of",677,2026,2026,126.77975799999999,33.4960035,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.2.0,Histrionicus,Histrionicus histrionicus,Harlequin duck,GB,GB,334,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.1.0,Eatoni,Anas eatoni,Eaton's pintail,TF,French Southern Territories,351,2015,2026,68.117650725,-49.048215575,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.1.0,Eatoni,Anas eatoni,Eaton's pintail,AU,AU,2,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+1.1.0,Eatoni,Anas eatoni,Eaton's pintail,HM,HM,1,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.10.0,Fusca,Melanitta fusca,Velvet scoter,SE,Sweden,230935,2026,2026,13.334349137931035,56.85179431034483,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.10.0,Fusca,Melanitta fusca,Velvet scoter,NO,Norway,166052,2026,2026,8.857100454545455,59.68459290909091,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.10.0,Fusca,Melanitta fusca,Velvet scoter,DK,Denmark,85217,2026,2026,10.931301,57.390031,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.10.0,Fusca,Melanitta fusca,Velvet scoter,US,US,20959,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.10.0,Fusca,Melanitta fusca,Velvet scoter,NL,NL,19122,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.10.0,Fusca,Melanitta fusca,Velvet scoter,GB,GB,16471,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.10.0,Fusca,Melanitta fusca,Velvet scoter,FI,Finland,15726,2026,2026,21.02378,60.184081,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.10.0,Fusca,Melanitta fusca,Velvet scoter,EE,EE,13620,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.9.0,Undulata,Anas undulata,Yellow-billed duck,ZA,South Africa,280785,2026,2026,23.86019546478873,-30.65946329577465,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.9.0,Undulata,Anas undulata,Yellow-billed duck,KE,Kenya,9889,2026,2026,36.754213,-0.689398111111111,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.9.0,Undulata,Anas undulata,Yellow-billed duck,UG,UG,4988,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.9.0,Undulata,Anas undulata,Yellow-billed duck,ET,ET,1935,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.9.0,Undulata,Anas undulata,Yellow-billed duck,RW,RW,1630,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.9.0,Undulata,Anas undulata,Yellow-billed duck,ZM,ZM,1201,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.9.0,Undulata,Anas undulata,Yellow-billed duck,BW,BW,1190,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.9.0,Undulata,Anas undulata,Yellow-billed duck,LS,LS,652,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.8.0,Fulvigula,Anas fulvigula,Mottled duck,US,United States of America,611964,2026,2026,-91.73016127536232,28.032251,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.8.0,Fulvigula,Anas fulvigula,Mottled duck,MX,Mexico,1328,2026,2026,-97.4673929090909,25.828188272727274,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.8.0,Fulvigula,Anas fulvigula,Mottled duck,CA,CA,162,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.8.0,Fulvigula,Anas fulvigula,Mottled duck,BS,BS,18,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.8.0,Fulvigula,Anas fulvigula,Mottled duck,IT,IT,1,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.8.0,Fulvigula,Anas fulvigula,Mottled duck,NG,NG,1,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.6.0,Oxyura,Oxyura leucocephala,White-headed duck,ES,Spain,39818,2026,2026,-2.511061909090909,37.493514272727275,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.6.0,Oxyura,Oxyura leucocephala,White-headed duck,IL,Israel,3030,2026,2026,34.628913,31.7421,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.6.0,Oxyura,Oxyura leucocephala,White-headed duck,NL,NL,2726,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.6.0,Oxyura,Oxyura leucocephala,White-headed duck,TR,Türkiye,2438,2026,2026,30.1235755,40.7144395,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.6.0,Oxyura,Oxyura leucocephala,White-headed duck,RU,RU,1036,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.6.0,Oxyura,Oxyura leucocephala,White-headed duck,MA,Morocco,856,2026,2026,-6.7707334,34.1346338,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.6.0,Oxyura,Oxyura leucocephala,White-headed duck,KZ,KZ,835,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.6.0,Oxyura,Oxyura leucocephala,White-headed duck,DK,DK,696,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.5.0,Pulchellus,Nettapus pulchellus,Green pygmy goose,AU,Australia,35951,2025,2026,139.25715746753247,-15.832026194805197,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.5.0,Pulchellus,Nettapus pulchellus,Green pygmy goose,PG,PG,325,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.5.0,Pulchellus,Nettapus pulchellus,Green pygmy goose,ID,Indonesia,127,2026,2026,131.31143933333334,-0.9516566666666666,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.5.0,Pulchellus,Nettapus pulchellus,Green pygmy goose,TL,TL,25,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.5.0,Pulchellus,Nettapus pulchellus,Green pygmy goose,BJ,BJ,9,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.5.0,Pulchellus,Nettapus pulchellus,Green pygmy goose,NG,NG,1,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.4.0,Ferruginea,Oxyura ferruginea,Andean duck,PE,Peru,15837,2026,2026,-73.56766130434782,-12.897299130434783,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.4.0,Ferruginea,Oxyura ferruginea,Andean duck,CO,Colombia,15234,2026,2026,-74.37705206666666,4.5413926,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.4.0,Ferruginea,Oxyura ferruginea,Andean duck,EC,Ecuador,7879,2026,2026,-78.4289141,-0.7550531,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.4.0,Ferruginea,Oxyura ferruginea,Andean duck,AR,Argentina,6192,2026,2026,-72.084681,-48.52984455,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.4.0,Ferruginea,Oxyura ferruginea,Andean duck,CL,Chile,3142,2026,2026,-72.09815833333333,-43.07294133333334,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.4.0,Ferruginea,Oxyura ferruginea,Andean duck,BO,Bolivia (Plurinational State of),2905,2026,2026,-67.12490033333333,-17.028331666666666,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.4.0,Ferruginea,Oxyura ferruginea,Andean duck,US,US,1,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.2,Gibberifrons,Anas gibberifrons,Sunda teal,ID,Indonesia,4099,2025,2026,111.82923924358975,-5.705300987179488,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.2,Gibberifrons,Anas gibberifrons,Sunda teal,TL,Timor-Leste,313,2025,2025,125.0398155,-8.907936,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.2,Gibberifrons,Anas gibberifrons,Sunda teal,MY,MY,31,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.2,Gibberifrons,Anas gibberifrons,Sunda teal,AU,AU,9,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.2,Gibberifrons,Anas gibberifrons,Sunda teal,IN,IN,5,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.2,Gibberifrons,Anas gibberifrons,Sunda teal,BE,BE,1,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.2,Gibberifrons,Anas gibberifrons,Sunda teal,NG,NG,1,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.2,Gibberifrons,Anas gibberifrons,Sunda teal,NL,NL,1,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.1,Spectabilis,Somateria spectabilis,King eider,US,United States of America,70281,2026,2026,-71.400398,41.4512105,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.1,Spectabilis,Somateria spectabilis,King eider,CA,Canada,20800,2026,2026,-79.343324,43.623452,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.1,Spectabilis,Somateria spectabilis,King eider,NO,Norway,16946,2026,2026,14.665636142857142,66.809612,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.1,Spectabilis,Somateria spectabilis,King eider,SE,Sweden,15076,2026,2026,12.828450677966103,55.41619864406779,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.1,Spectabilis,Somateria spectabilis,King eider,RU,RU,8197,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.1,Spectabilis,Somateria spectabilis,King eider,SJ,SJ,7801,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.1,Spectabilis,Somateria spectabilis,King eider,NL,NL,2825,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.1,Spectabilis,Somateria spectabilis,King eider,DK,Denmark,2539,2026,2026,9.69387625,55.457325,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.0,Gracilis,Anas gracilis,Grey teal,AU,Australia,682226,2026,2026,141.84393712162162,-34.846877594594595,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.0,Gracilis,Anas gracilis,Grey teal,NZ,New Zealand,46612,2026,2026,174.24884,-40.938820666666665,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.0,Gracilis,Anas gracilis,Grey teal,PG,PG,372,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.0,Gracilis,Anas gracilis,Grey teal,NC,NC,306,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.0,Gracilis,Anas gracilis,Grey teal,VU,VU,67,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.0,Gracilis,Anas gracilis,Grey teal,ID,ID,39,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.0,Gracilis,Anas gracilis,Grey teal,CC,CC,20,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.3.0,Gracilis,Anas gracilis,Grey teal,NF,NF,9,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.9,Platyrhynchos,Anas platyrhynchos,Mallard,US,United States of America,16042469,2026,2026,-84.337015,30.458154,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.9,Platyrhynchos,Anas platyrhynchos,Mallard,CA,CA,3854414,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.9,Platyrhynchos,Anas platyrhynchos,Mallard,SE,Sweden,1466326,2026,2026,15.873486666666667,57.52556666666667,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.9,Platyrhynchos,Anas platyrhynchos,Mallard,GB,GB,1153461,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.9,Platyrhynchos,Anas platyrhynchos,Mallard,NL,NL,1092567,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.9,Platyrhynchos,Anas platyrhynchos,Mallard,NO,Norway,776617,2026,2026,9.2629514,61.7508008,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.9,Platyrhynchos,Anas platyrhynchos,Mallard,DK,DK,769832,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.9,Platyrhynchos,Anas platyrhynchos,Mallard,FR,FR,741343,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.7,Mollissima,Somateria mollissima,Common eider,US,United States of America,591783,2026,2026,-72.35540495000001,40.90456185,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.7,Mollissima,Somateria mollissima,Common eider,NO,Norway,472978,2026,2026,13.869539375,63.01753225,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.7,Mollissima,Somateria mollissima,Common eider,SE,Sweden,465002,2026,2026,12.560282599999999,57.04107393333334,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.7,Mollissima,Somateria mollissima,Common eider,DK,Denmark,344734,2026,2026,10.357205,56.038985,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.7,Mollissima,Somateria mollissima,Common eider,CA,Canada,310264,2026,2026,-61.2203625,45.3058835,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.7,Mollissima,Somateria mollissima,Common eider,NL,NL,140631,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.7,Mollissima,Somateria mollissima,Common eider,FI,FI,104447,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.7,Mollissima,Somateria mollissima,Common eider,GB,United Kingdom of Great Britain and Northern Ireland,101656,2026,2026,-1.2690914,55.2092088,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.6,Jamaicensis,Oxyura jamaicensis,Ruddy duck,US,United States of America,2677922,2026,2026,-102.34520125675677,36.350308540540546,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.6,Jamaicensis,Oxyura jamaicensis,Ruddy duck,CA,Canada,218040,2026,2026,-94.328734,45.006656666666665,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.6,Jamaicensis,Oxyura jamaicensis,Ruddy duck,MX,Mexico,41513,2026,2026,-103.37885733333333,25.245968666666666,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.6,Jamaicensis,Oxyura jamaicensis,Ruddy duck,GB,GB,32228,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.6,Jamaicensis,Oxyura jamaicensis,Ruddy duck,FR,FR,6858,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.6,Jamaicensis,Oxyura jamaicensis,Ruddy duck,BE,BE,5924,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.6,Jamaicensis,Oxyura jamaicensis,Ruddy duck,NL,NL,5576,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.6,Jamaicensis,Oxyura jamaicensis,Ruddy duck,PR,PR,5504,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.5,Falcata,Mareca falcata,Falcated duck,JP,Japan,13698,2026,2026,139.52517820833333,35.64452979166666,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.5,Falcata,Mareca falcata,Falcated duck,CN,China,9469,2026,2026,118.45185678571428,33.20845246428571,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.5,Falcata,Mareca falcata,Falcated duck,TW,Chinese Taipei,5545,2026,2026,121.00061408333333,24.342048333333334,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.5,Falcata,Mareca falcata,Falcated duck,KR,"Korea, Republic of",4914,2026,2026,127.091904,36.42922883333333,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.5,Falcata,Mareca falcata,Falcated duck,NL,Netherlands,4123,2026,2026,4.5137015,52.099230000000006,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.5,Falcata,Mareca falcata,Falcated duck,US,US,1932,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.5,Falcata,Mareca falcata,Falcated duck,IN,IN,1733,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.5,Falcata,Mareca falcata,Falcated duck,HK,Hong Kong,1184,2026,2026,114.06299033333333,22.443786,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.4,Jubata,Chenonetta jubata,Australian wood duck,AU,Australia,951878,2026,2026,147.15677076923077,-34.09079979487179,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.4,Jubata,Chenonetta jubata,Australian wood duck,BE,Belgium,1269,2026,2026,3.53386,51.09185,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.4,Jubata,Chenonetta jubata,Australian wood duck,NL,NL,541,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.4,Jubata,Chenonetta jubata,Australian wood duck,NZ,NZ,435,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.4,Jubata,Chenonetta jubata,Australian wood duck,DE,DE,123,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.4,Jubata,Chenonetta jubata,Australian wood duck,IT,IT,51,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.4,Jubata,Chenonetta jubata,Australian wood duck,FR,FR,29,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.4,Jubata,Chenonetta jubata,Australian wood duck,AT,AT,27,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.3,Serrator,Mergus serrator,Red-breasted merganser,US,United States of America,1868756,2026,2026,-86.84899094545455,38.91184509090909,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.3,Serrator,Mergus serrator,Red-breasted merganser,CA,Canada,580051,2026,2026,-96.56313244444443,45.93285022222222,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.3,Serrator,Mergus serrator,Red-breasted merganser,SE,Sweden,422021,2026,2026,12.960307,55.602301,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.3,Serrator,Mergus serrator,Red-breasted merganser,NO,Norway,411396,2026,2026,10.397121,59.2766695,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.3,Serrator,Mergus serrator,Red-breasted merganser,DK,DK,246243,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.3,Serrator,Mergus serrator,Red-breasted merganser,NL,NL,123866,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.3,Serrator,Mergus serrator,Red-breasted merganser,GB,United Kingdom of Great Britain and Northern Ireland,76647,2026,2026,-1.9080966666666666,53.155983666666664,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.3,Serrator,Mergus serrator,Red-breasted merganser,IS,IS,35178,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.2,Clypeata,Spatula clypeata,Northern shoveler,US,United States of America,3385345,2026,2026,-98.81072845714286,35.0372394,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.2,Clypeata,Spatula clypeata,Northern shoveler,CA,Canada,519127,2026,2026,-123.25491466666666,48.89045066666667,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.2,Clypeata,Spatula clypeata,Northern shoveler,NL,Netherlands,449674,2026,2026,4.858458,53.078950666666664,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.2,Clypeata,Spatula clypeata,Northern shoveler,SE,SE,429202,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.2,Clypeata,Spatula clypeata,Northern shoveler,GB,United Kingdom of Great Britain and Northern Ireland,340402,2026,2026,-1.631212,52.365588,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.2,Clypeata,Spatula clypeata,Northern shoveler,DK,Denmark,204169,2026,2026,8.439377,55.918877,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.2,Clypeata,Spatula clypeata,Northern shoveler,ES,ES,184785,,,,,GBIF occurrence search facet; centroid and years use bounded sampled records.
+0.2.2,Clypeata,Spatula clypeata,Northern shoveler,FR,France,154576,2026,2026,5.038962333333333,47.59502866666666,GBIF occurrence search facet; centroid and years use bounded sampled records.

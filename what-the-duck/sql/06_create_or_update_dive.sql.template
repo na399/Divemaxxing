@@ -1,0 +1,11 @@
+-- Template generated for manual SQL deployment.
+-- For automated deployment, use scripts/deploy_dive.py.
+-- Replace ${DIVE_CONTENT_SQL_LITERAL} with the SQL-escaped TSX component source.
+
+SELECT id, title, current_version
+FROM MD_CREATE_DIVE(
+  title := 'Duckmaxxing',
+  description := 'Tracing how wild ducks turn into digital ducks semantically.',
+  content := ${DIVE_CONTENT_SQL_LITERAL},
+  api_version := 1
+);

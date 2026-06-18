@@ -1,0 +1,6 @@
+preset_id,label,query_text,display_order
+lakehouse,Lakehouse snapshots,"DuckDB releases about lakehouse tables, snapshots, Iceberg, Delta, DuckLake, Parquet, metadata, and external file workflows.",10
+security,Security feathers,"DuckDB releases about encryption, secrets, credentials, access control, secure storage, and production stability.",20
+geo,Map ducks,"DuckDB releases about spatial data, geometry, geospatial joins, maps, regions, bird ranges, and occurrence points.",30
+cli,Friendly CLI,"DuckDB releases about command line ergonomics, friendly SQL, prompts, direct file queries, shell workflows, and developer experience.",40
+weird,Delightfully weird,"DuckDB release lore involving emoji delimiters, fictional ducks, extinct taxa, easter eggs, food decoys, and strange protocol birds.",50
