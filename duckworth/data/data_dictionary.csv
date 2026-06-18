@@ -1,0 +1,32 @@
+table_name,column_name,description
+products,product_id,Stable synthetic product identifier
+products,sku,Synthetic SKU
+products,product_name,Duck-themed product display name
+products,product_category,Catalog category
+products,product_family,Curated family used in charts
+products,product_description,Natural-language product description used for embeddings
+products,brand,Synthetic brand
+products,price,List price
+products,unit_cost,Synthetic unit cost
+products,margin_rate,Expected margin rate
+products,launch_date,Synthetic launch date
+products,is_active,Whether product is active
+products,seasonality_profile,Demand pattern used in generation
+products,search_text,Concatenated text embedded by MotherDuck
+sales_line_items,order_id,Synthetic order ID
+sales_line_items,line_id,Synthetic order line ID
+sales_line_items,order_date,Synthetic order date
+sales_line_items,product_id,Product identifier
+sales_line_items,quantity,Units on the order line
+sales_line_items,unit_price,Sale price per unit
+sales_line_items,unit_cost,Unit cost
+sales_line_items,revenue,quantity * unit_price
+sales_line_items,cost,quantity * unit_cost
+sales_line_items,margin,revenue - cost
+sales_line_items,region,Synthetic region
+sales_line_items,channel,Sales channel
+sales_line_items,customer_segment,Synthetic customer segment
+search_examples,preset_id,Stable ID for a preset semantic search
+search_examples,label,Chip label shown in the Dive
+search_examples,query_text,Natural-language query to embed
+search_examples,default_threshold,Suggested similarity threshold

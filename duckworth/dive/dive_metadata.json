@@ -1,0 +1,17 @@
+{
+  "id": "51ab3fec-8cfd-43b1-8ff3-0b6612305ee6",
+  "url": "https://app.motherduck.com/dives/51ab3fec-8cfd-43b1-8ff3-0b6612305ee6",
+  "title": "DuckWorth",
+  "description": "A semantic sales lens powered by MotherDuck: find products by meaning, measure what they are worth.",
+  "database": "duckworth",
+  "current_version": 70,
+  "created_at": "2026-06-17 14:24:05.712000-04:00",
+  "updated_at": "2026-06-18 00:05:44.363000-04:00",
+  "requiredResources": [
+    {
+      "type": "share",
+      "path": "md:_share/duckworth/ad1289be-41fa-4c9f-84ef-0c9d3ec6ba68",
+      "alias": "duckworth"
+    }
+  ]
+}
